@@ -27,7 +27,9 @@ const longName = (name) => name.split(/\s+[–-]\s+/)[1] || name;
 const subjIcon = (s, cls = '') => `<span class="subj-ico ${cls}" data-tone="${s?.color || 'blau'}" aria-hidden="true">${h(abbr(s?.name || '?'))}</span>`;
 const stats = (cards) => {
   const sure = cards.filter((c) => S.progressOf(c.id).box >= 3).length;
-  return { sure, pct: cards.length ? Math.round(sure / cards.length * 100) : 0, due: cards.filter((c) => S.isDue(c.id)).length, total: cards.length };
+  // Fällig = schon einmal gelernt und jetzt wieder dran; nie geübte Karten zählen nicht als fällig
+  const seen = cards.filter((c) => S.progressOf(c.id).last);
+  return { sure, pct: cards.length ? Math.round(sure / cards.length * 100) : 0, due: seen.filter((c) => S.isDue(c.id)).length, seen: seen.length, total: cards.length };
 };
 const subjCards = (sid) => { const ids = new Set(S.testsOf(sid).map((t) => t.id)); return S.get().cards.filter((c) => ids.has(c.testId)); };
 const bar = (pct, cls = '') => `<div class="meter ${cls}" role="img" aria-label="${pct} Prozent"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
@@ -262,10 +264,10 @@ function viewDashboard() {
 function subjectTile(s) {
   const tests = S.testsOf(s.id);
   const cards = subjCards(s.id);
-  const { pct, due } = stats(cards);
+  const { pct, due, seen } = stats(cards);
   const act = T.bySubject().find((x) => x.s.id === s.id);
   const next = tests.filter((t) => t.date && daysUntil(t.date) >= 0).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const status = !tests.length ? ['neu', 'Neu'] : !cards.length ? ['leer', 'Kein Material'] : due ? ['faellig', `${due} fällig`] : ['ok', 'Im Plan'];
+  const status = !tests.length ? ['neu', 'Neu'] : !cards.length ? ['leer', 'Kein Material'] : !seen ? ['neu', 'Noch nicht gelernt'] : due ? ['faellig', `${due} fällig`] : ['ok', 'Im Plan'];
   return `<a class="subject" href="#/fach/${s.id}">
     <span class="subject-top">${subjIcon(s)}<span class="badge" data-s="${status[0]}">${status[1]}</span></span>
     <b class="subject-name">${h(longName(s.name))}</b>

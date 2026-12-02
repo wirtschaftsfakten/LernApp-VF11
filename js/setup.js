@@ -110,6 +110,7 @@ export function migrate() {
   if (!st.setup.unterlagenNameV2) {
     const t = st.tests.find((x) => x.title === BEISPIEL.test.title && !x.date);
     if (t) t.title = UNTERLAGEN_TITEL;
+    foldIntoUnterlagen(['pvf-aub2022-test']);
     st.setup.unterlagenNameV2 = true;
   }
   S.save();
@@ -139,11 +140,28 @@ export async function loadPakete() {
       for (const tid of data.replaces || []) if (S.test(tid)) S.deleteTest(tid, false);
       n += data.tests.filter((t) => !st.tests.some((x) => x.id === t.id)).length;
       S.importJSON(text, 'merge');
+      n -= foldIntoUnterlagen(data.tests.map((t) => t.id));
       st.setup.pakete[file] = true;
       S.save();
     } catch (e) { console.warn('Paket nicht ladbar', file, e); }
   }
   return n;
+}
+
+// Paket-Tests ohne Datum in die Unterlagen des Fachs verschieben, damit es pro Fach nur einen Sammelplatz gibt
+function foldIntoUnterlagen(testIds) {
+  const st = S.get();
+  let folded = 0;
+  for (const id of testIds) {
+    const t = S.test(id);
+    if (!t || t.date) continue;
+    const u = st.tests.find((x) => x.subjectId === t.subjectId && x.id !== id && x.title === UNTERLAGEN_TITEL);
+    if (!u) { t.title = UNTERLAGEN_TITEL; continue; }
+    for (const k of ['docs', 'cards', 'results']) st[k].filter((x) => x.testId === id).forEach((x) => { x.testId = u.id; });
+    S.deleteTest(id, false);
+    folded++;
+  }
+  return folded;
 }
 
 // Nächster anstehender Test des Fachs, sonst der neueste, sonst ein neuer

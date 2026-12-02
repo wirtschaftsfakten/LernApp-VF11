@@ -978,3 +978,272 @@ Gefahrengruppe: Einstufung nach dem Unfallrisiko des Berufs`,
     },
   ],
 };
+
+// ---------- Mitschrift Sila (SA) aus Fächer\KGP und Fächer\BGP, 02.12.2026 ----------
+// Silas Unterlagen haben die Lösungen aus dem Unterricht. Was nur sie notiert hat, steht hier.
+
+export const KGP_SILA = {
+  subject: 'KGP – Kaufmännische Geschäftsprozesse',
+  testTitle: UNTERLAGEN_TITEL,
+  docs: [
+    {
+      name: 'Übungen mit Lösungen aus dem Unterricht (Mitschrift Sila)',
+      kind: 'text',
+      highlights: [],
+      summary: [
+        'Merkhilfe Bilanz: Aktiva = Soll links, Passiva = Haben rechts. Beim Aktivkonto steht der Anfangsbestand im Soll, beim Passivkonto im Haben.',
+        'Erfolgskonten: Aufwand im Soll, Ertrag im Haben. Abschluss über GuV, Gewinn landet im Haben des Eigenkapitals.',
+        'Storno, z. B. zurückgezahlte Provision: die ursprüngliche Buchung einfach umdrehen.',
+        'Lösungen stammen vom Beamer (Unterricht 28.10.) und aus Silas Heft.',
+      ],
+      text: `Merksatz Soll und Haben in der Bilanz?
+Aktiva links = Soll, Passiva rechts = Haben.
+Aktivkonto: Anfangsbestand und Mehrung im Soll, Minderung im Haben.
+Passivkonto: Anfangsbestand und Mehrung im Haben, Minderung im Soll.
+
+Übung Doppelte Buchführung (TEUR): Wie sieht die Schlussbilanz nach den 7 Geschäftsfällen aus?
+Aktiva: Kfz 115, BGA 100, Forderungen Direktion 45, Kasse 8, Bank 24 = 292
+Passiva: EK 25, Darlehen 174, Verbindlichkeiten Untervertreter 78, Sonstige Verbindlichkeiten 15 = 292
+
+Wertveränderungen in der Bilanz: Wie hoch ist die Bilanzsumme nach den Fällen A bis D (vorher 600 TEUR)?
+625 TEUR. Grundstücke 250, Kfz 150, BGA 80, Forderungen Direktion 60, Kasse 5, Bank 80.
+EK 100, Hypothekendarlehen 50, Darlehen 430, Verbindlichkeiten UV 45.
+
+Direktion überweist ausstehende Provisionen 10 TEUR. Welche Bilanzänderung?
+Aktivtausch (Bank +10, Forderungen Direktion –10)
+
+Darlehen der Direktion 150 TEUR, damit wird die Hypothek getilgt. Welche Bilanzänderung?
+Passivtausch (Darlehen +150, Hypothekendarlehen –150). Tilgen heißt zurückzahlen.
+
+Darlehen bei der Bank 30 TEUR zum Kauf eines Kfz. Welche Bilanzänderung?
+Aktiv-Passiv-Mehrung (Kfz +30, Darlehen +30)
+
+Barzahlung von Provisionen an den Untervertreter 5 TEUR. Welche Bilanzänderung?
+Aktiv-Passiv-Minderung (Kasse –5, Verbindlichkeiten UV –5)
+
+Erfolgskonten-Beispiel: Provisionsertrag 2.000 auf die Bank, Miete 1.500 abgebucht. Was steht im GuV-Konto?
+Soll: Mietaufwand 1.500 und Gewinn 500. Haben: Provisionsertrag 2.000.
+Der Gewinn 500 geht ins Haben des Eigenkapitals.
+
+Buch S. 377 Nr. 1a: Barkauf von Büromaterial 130 €. Ändert sich das Eigenkapital?
+Ja, Minderung (Aufwand).
+
+Buch S. 377 Nr. 1b: Direktion überweist Abschlussprovision 750 €. Ändert sich das Eigenkapital?
+Ja, Mehrung (Ertrag).
+
+Buch S. 377 Nr. 1c: Untervertreter bekommt seine Provision 380 € bar. Ändert sich das Eigenkapital?
+Ja, Minderung (Provisionsaufwand).
+
+Buch S. 377 Nr. 1d: Bank bucht Energiepauschale 460 € ab. Ändert sich das Eigenkapital?
+Ja, Minderung (Aufwand).
+
+Buch S. 377 Nr. 1e: Barverkauf eines Schreibtisches zum Buchwert 100 €. Ändert sich das Eigenkapital?
+Nein, keine Änderung. Kasse rauf, BGA runter (Aktivtausch).
+
+Buch S. 377 Nr. 1f: Kfz-Steuer 240 € wird vom Bankkonto eingezogen. Ändert sich das Eigenkapital?
+Ja, Minderung (Steueraufwand).
+
+Buch S. 377 Nr. 2a: Bonifikation der Direktion 1.500 €. Buchungssatz?
+Bank an Provisionsertrag 1.500
+
+Buch S. 377 Nr. 2b: Bank schreibt Zinsen 340 € gut. Buchungssatz?
+Bank an Zinsertrag 340
+
+Buch S. 377 Nr. 2c: Überweisung der Büromiete 670 €. Buchungssatz?
+Mietaufwand an Bank 670
+
+Buch S. 377 Nr. 2d: Direktion überweist 930 € Abschlussprovision. Buchungssatz?
+Bank an Provisionsertrag 930
+
+Buch S. 377 Nr. 2e: Untervertreter bekommt 420 € Provision bar. Buchungssatz?
+Provisionsaufwand an Kasse 420
+
+Buch S. 377 Nr. 2f: Telefonkosten 180 € werden abgebucht. Buchungssatz?
+Verwaltungsaufwand an Bank 180
+
+Buch S. 377 Nr. 2g: 120 € Abschlussprovision gehen an die Direktion zurück, weil der Kunde widerrufen hat. Buchungssatz?
+Provisionsertrag an Bank 120
+Achtung Stornobuchung: die ursprüngliche Buchung (Bank an Provisionsertrag) umdrehen.
+
+Was ist eine Stornobuchung?
+Eine falsche oder rückgängig gemachte Buchung wird umgedreht: die Konten tauschen Soll und Haben.
+
+Eine Rechnung wird per Bank bezahlt, ein Teil ist geschäftlich, ein Teil privat. Wie sieht der Buchungssatz aus? (Silas Lösung Buch S. 382)
+Aufwandskonto (geschäftlicher Teil) und Privat (privater Teil) an Bank (Gesamtbetrag). Beispiel: Kfz-Aufwand 300, Privat 280 an Bank 580.
+
+Ein Gegenstand der Geschäftsausstattung wird privat entnommen. Buchungssatz? (Buch S. 385)
+Privat an BGA
+
+Das Finanzamt erstattet Steuern aufs Bankkonto. Buchungssatz? (Buch S. 385)
+Bank an Steueraufwand (Rückbuchung auf der Gegenseite)
+
+In der Kasse fehlt Geld. Buchungssatz? (Buch S. 385)
+Kassendifferenzaufwand an Kasse
+
+Die Agentur bekommt einen einmaligen, ungewöhnlichen Ertrag aufs Konto. Buchungssatz? (Buch S. 385)
+Bank an außerordentlichen Ertrag`,
+    },
+  ],
+};
+
+export const BGP_RECHTSFORMEN = {
+  subject: 'BGP – Betriebswirtschaftliche Geschäftsprozesse',
+  testTitle: UNTERLAGEN_TITEL,
+  docs: [
+    {
+      name: 'Einzelunternehmen',
+      kind: 'text',
+      highlights: [],
+      summary: [
+        'Eine Person gründet und haftet allein, und zwar unbeschränkt, auch mit dem Privatvermögen.',
+        'Firma mit Zusatz „eingetragener Kaufmann“ bzw. e.K., e.Kfm., e.Kfr. (§ 19 HGB).',
+        'Vorteil: schnelle Entscheidungen, kein Streit, Gewinn gehört einem allein.',
+        'Nachteil: Risiko allein, wenig Kapital, Überlastung.',
+      ],
+      text: `Wie haftet ein Einzelunternehmer?
+Unbeschränkt, also mit Geschäfts- und Privatvermögen.
+
+Welchen Zusatz braucht die Firma eines Einzelunternehmers?
+„eingetragener Kaufmann“ bzw. „eingetragene Kauffrau“ oder e.K., e.Kfm., e.Kfr. (§ 19 HGB). Beispiel: Timmy Disko e.K.
+
+Welche Firmenarten gibt es?
+Personenfirma, Sachfirma, Mischfirma, Fantasiefirma, jeweils mit Rechtsformzusatz.
+
+Nenne drei Vorteile des Einzelunternehmens?
+Schnelle Entscheidungen ohne Abstimmung
+Kein Streit in der Unternehmensführung
+Keine Gewinnteilung
+
+Nenne drei Nachteile des Einzelunternehmens?
+Alleiniges Risiko, weil alleinige Haftung
+Kapitalbeschaffung begrenzt
+Gefahr der Arbeitsüberlastung
+
+Welche Bedeutung hat das Einzelunternehmen?
+Häufigste Unternehmensform, geeignet für kleine bis mittelgroße Unternehmen, große Freiheit für den Unternehmer.`,
+    },
+    {
+      name: 'OHG: Gründung, Geschäftsführung, Vertretung',
+      kind: 'text',
+      highlights: [],
+      summary: [
+        'OHG = mindestens 2 Gesellschafter, gemeinsames Handelsgewerbe, alle haften unbeschränkt (§ 105 HGB).',
+        'Innen gibt es die OHG ab dem Gesellschaftsvertrag, außen ab dem ersten Geschäft oder dem HR-Eintrag, je nachdem, was früher ist.',
+        'Geschäftsführung (innen): gewöhnliche Geschäfte allein, außergewöhnliche nur mit Zustimmung aller.',
+        'Vertretung (außen): jeder darf allein alle Geschäfte abschließen, zum Schutz Dritter.',
+      ],
+      text: `Was ist eine OHG?
+Eine Gesellschaft mit mindestens 2 Gesellschaftern, die ein Handelsgewerbe unter gemeinsamer Firma betreibt. Kein Gesellschafter haftet beschränkt (§ 105 Abs. 1 HGB).
+
+Braucht der Gesellschaftsvertrag eine bestimmte Form?
+Nein, er ist formfrei, meist schriftlich. Bringt jemand ein Grundstück ein, muss ein Notar beurkunden.
+
+Tim Bauer und Fred Hiller gründen eine OHG. Welche Firmennamen sind möglich?
+Bauer & Hiller OHG, Bauer OHG, Bauer & Co. OHG, Hiba OHG, Versicherungsagentur Bauer & Hiller OHG. Wichtig ist der Zusatz OHG (§ 19 HGB).
+
+Ab wann gibt es die OHG im Innenverhältnis?
+Ab Abschluss des Gesellschaftsvertrags.
+
+Ab wann gibt es die OHG im Außenverhältnis?
+Mit dem ersten Geschäft oder dem Eintrag ins Handelsregister, je nachdem, was früher kommt (§ 123 HGB alt). Spätestens mit dem HR-Eintrag.
+
+Fred Hiller kauft vor dem HR-Eintrag einen BMW für die OHG. Geht das?
+Ja. Mit dem ersten Geschäft existiert die OHG nach außen schon. Der Eintrag ist nur deklaratorisch.
+
+Was heißt deklaratorisch?
+Der Eintrag bestätigt nur, was rechtlich schon gilt. Gegenüber Dritten wirkt er aber erst ab Eintragung bzw. Bekanntmachung (§ 15 HGB).
+
+Vertrag 20. März, erstes Geschäft 23. März, HR-Eintrag 3. April. Ab wann existiert die OHG innen und außen?
+Innen ab 20.03. (Gesellschaftsvertrag), außen ab 23.03. (Aufnahme der Geschäfte, vor dem Eintrag).
+
+Was ist der Unterschied zwischen Geschäftsführung und Vertretung?
+Geschäftsführung = Innenverhältnis, also was ein Gesellschafter gegenüber den anderen darf.
+Vertretung = Außenverhältnis, also Verträge mit Dritten.
+
+Wer ist zur Geschäftsführung berechtigt?
+Alle Gesellschafter sind berechtigt und verpflichtet (§ 114 HGB alt).
+
+Was gilt bei gewöhnlichen Geschäften?
+Jeder Gesellschafter darf allein handeln = Einzelgeschäftsführungsbefugnis (§ 116 Abs. 1 HGB alt).
+
+Was gilt bei außergewöhnlichen Geschäften?
+Alle Gesellschafter müssen zustimmen = Gesamtgeschäftsführungsbefugnis (§ 116 Abs. 2 HGB alt).
+
+Wie weit geht die Vertretungsmacht?
+Jeder Gesellschafter darf allein gewöhnliche und außergewöhnliche Geschäfte abschließen (§ 126 Abs. 1 HGB alt). Zweck: Schutz der Dritten.
+
+Wie kann man die Vertretungsmacht begrenzen?
+Ausschluss eines Gesellschafters von der Vertretung
+Gesamtvertretung (alle nur gemeinsam)
+Gemeinschaftliche Vertretung mit einem Prokuristen (unechte Gesamtvertretung)
+Das muss ins Handelsregister eingetragen werden.
+
+Gesellschafter A darf laut Vertrag nicht über 10.000 € einkaufen. Gilt das gegenüber dem Lieferanten?
+Nein. Eine Beschränkung des Umfangs der Vertretungsmacht ist Dritten gegenüber unwirksam.
+
+Fall Delikatessen: Müller bestellt allein Rotwein und Kekse. Ist das wirksam?
+Ja. Gewöhnliches Geschäft dieser Branche, jeder Gesellschafter hat Einzelgeschäftsführungs- und Vertretungsbefugnis.
+
+Müller schließt allein ein Darlehen über 150.000 € zu 16 % ab. Hätte sie fragen müssen?
+Ja. Das ist ein außergewöhnliches Geschäft (§ 116 Abs. 2 HGB alt), alle müssen zustimmen.
+
+Ist der Darlehensvertrag trotzdem zustande gekommen?
+Ja. Die Vertretungsmacht reicht weiter als die Geschäftsführung, Vertragspartner ist die OHG. Müller ist aber den anderen gegenüber schadenersatzpflichtig.
+
+Darf Mert in einer Bürobedarfs-OHG allein übliche Handelsware bestellen?
+Ja. Gewöhnliches Geschäft, der Vertrag regelt nichts anderes und niemand widerspricht. (selbst gelöst, im Unterricht abgleichen)
+
+Achtung Paragraphen: Welche Nummern gelten?
+Das Arbeitsblatt nutzt das alte HGB (§§ 114, 116, 125, 126, 128). Die Übung „Rechtsstand 2026“ nutzt die neuen Nummern seit 2024, z. B. § 126 HGB für die Haftung. Im Unterricht klären, welche im Test verlangt werden.`,
+    },
+    {
+      name: 'OHG: Haftung und Gewinnverteilung',
+      kind: 'text',
+      highlights: [],
+      summary: [
+        'Haftung: unbeschränkt, unmittelbar (direkt) und gesamtschuldnerisch (solidarisch).',
+        'Der Gläubiger kann sich frei aussuchen, ob er von der OHG oder von einem Gesellschafter alles verlangt.',
+        'Gewinn heute: zuerst vereinbarte Beteiligung, sonst Verhältnis der Beitragswerte, sonst nach Köpfen.',
+        'Die alte 4-%-Regel gilt nicht mehr.',
+      ],
+      text: `Wie haften OHG-Gesellschafter?
+Unbeschränkt: mit Geschäfts- und Privatvermögen
+Unmittelbar (direkt): der Gläubiger kann direkt zum Gesellschafter oder zur OHG
+Gesamtschuldnerisch (solidarisch): jeder haftet für alle Schulden, danach Ausgleichsanspruch gegen die anderen
+
+Der spanische Großhändler verlangt die 30.000 € von Bremer. Kann Bremer verweigern?
+Nein. Jeder Gesellschafter haftet unbeschränkt, unmittelbar und gesamtschuldnerisch, Bremer muss den vollen Betrag zahlen. Er kann danach Ausgleich von der OHG bzw. Müller verlangen. Die interne 20.000-€-Grenze gilt gegenüber Dritten nicht.
+
+Nora sagt: „Ich hafte höchstens mit meiner Einlage.“ Darf der Lieferant 18.000 € von ihr verlangen?
+Ja. Als OHG-Gesellschafterin haftet sie persönlich und unbeschränkt, auch privat. Der Gläubiger bekommt das Geld aber insgesamt nur einmal.
+
+Wie wird der Gewinn einer OHG heute verteilt, wenn nichts geregelt ist?
+1. Vereinbarte Beteiligungsverhältnisse
+2. Sonst Verhältnis der vereinbarten Beitragswerte
+3. Fehlt auch das: zu gleichen Teilen (nach Köpfen)
+Die frühere 4-%-Regel gilt nicht mehr.
+
+Gewinn 167.000 €, Kapital Bremer 300.000, Müller 350.000, Flieder 450.000. Wie viel bekommt jeder?
+Verteilung im Verhältnis der Kapitalanteile (3/11, 7/22, 9/22):
+Bremer 45.545,45 €, Müller 53.136,36 €, Flieder 68.318,18 €
+
+Privatentnahmen 23.000 (Bremer), 41.000 (Müller), 11.000 (Flieder). Endkapital?
+Bremer 322.545,45 €, Müller 362.136,36 €, Flieder 507.318,18 €, zusammen 1.192.000 €
+
+Wie hoch ist die Selbstfinanzierung der OHG in diesem Jahr?
+Gewinn minus Entnahmen: 167.000 – 75.000 = 92.000 € bleiben im Unternehmen. (selbst gelöst, im Unterricht abgleichen)
+
+Gewinn 50.000 €, Beitragswerte Leila 60.000, Mert 30.000, Nora 10.000, sonst nichts vereinbart. Verteilung?
+Leila 60 % = 30.000 €, Mert 30 % = 15.000 €, Nora 10 % = 5.000 € (selbst gelöst, im Unterricht abgleichen)
+
+Gleicher Gewinn, aber vereinbart sind 50 / 30 / 20 %. Verteilung?
+Leila 25.000 €, Mert 15.000 €, Nora 10.000 € (selbst gelöst, im Unterricht abgleichen)
+
+Drei Gesellschafter, 27.000 € Gewinn, gar nichts vereinbart. Wie viel bekommt jeder?
+Nach Köpfen: je 9.000 € (selbst gelöst, im Unterricht abgleichen)
+
+Wann wird eine OHG aufgelöst?
+Zeitablauf, Beschluss der Gesellschafter, Insolvenz, gerichtliche Entscheidung.`,
+    },
+  ],
+};

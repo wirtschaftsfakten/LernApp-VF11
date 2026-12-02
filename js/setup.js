@@ -3,7 +3,7 @@ import * as S from './store.js';
 import { generate } from './gen.js';
 import { BEISPIEL, ENGLISCH_READING, FAECHER, KURZARBEIT } from './beispiel.js';
 import { ENGLISCH_UNTERRICHT, SVV_KFZ } from './unterricht.js';
-import { KGP_BUCHFUEHRUNG, SVV_KFZ_TEAMS, PVF_UNFALL, UNTERLAGEN_TITEL } from './faecher.js';
+import { KGP_BUCHFUEHRUNG, SVV_KFZ_TEAMS, PVF_UNFALL, KGP_SILA, BGP_RECHTSFORMEN, UNTERLAGEN_TITEL } from './faecher.js';
 
 export function addGenerated(testId, doc) {
   const gen = generate(doc.text, { highlights: doc.highlights || [] });
@@ -96,7 +96,7 @@ export function migrate() {
     st.setup.svvKfzV1 = true;
   }
   // Unterlagen aus dem Ordner "Fächer" (KGP, SVV, PFV)
-  for (const [flag, m] of [['kgpBuchfuehrungV1', KGP_BUCHFUEHRUNG], ['svvKfzTeamsV1', SVV_KFZ_TEAMS], ['pvfUnfallV1', PVF_UNFALL]]) {
+  for (const [flag, m] of [['kgpBuchfuehrungV1', KGP_BUCHFUEHRUNG], ['svvKfzTeamsV1', SVV_KFZ_TEAMS], ['pvfUnfallV1', PVF_UNFALL], ['kgpSilaV1', KGP_SILA], ['bgpRechtsformenV1', BGP_RECHTSFORMEN]]) {
     if (st.setup[flag]) continue;
     attachToSubjectTest(m.subject, m.testTitle, m.docs);
     st.setup[flag] = true;

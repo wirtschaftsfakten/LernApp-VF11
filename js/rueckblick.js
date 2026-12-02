@@ -74,9 +74,58 @@ const BILD = {
     ${arrow(120, 48, 120, 62)}
     ${box(6, 66, 108, 28, '− Nachlass 3 J.', 'ok')}${box(126, 66, 108, 28, '+ Versich.-Steuer', 'bad')}
     <text class="m" x="120" y="116" text-anchor="middle">je Leistungsart rechnen, dann addieren</text>`),
+  ohgStart: svg(`
+    <line class="s" x1="10" y1="60" x2="232" y2="60" marker-end="url(#rb-arr)"/>
+    <circle class="a" cx="30" cy="60" r="6"/><circle class="a" cx="110" cy="60" r="6"/><circle class="t" cx="200" cy="60" r="6"/>
+    <text class="k b" x="30" y="40" text-anchor="middle">Vertrag</text><text class="k b" x="110" y="40" text-anchor="middle">1. Geschäft</text><text class="k b" x="200" y="40" text-anchor="middle">HR-Eintrag</text>
+    <text class="k" x="30" y="84" text-anchor="middle">innen</text><text class="k" x="110" y="84" text-anchor="middle">außen</text><text class="m" x="200" y="84" text-anchor="middle">nur bestätigend</text>
+    <text class="m" x="120" y="114" text-anchor="middle">außen zählt, was zuerst kommt</text>`),
+  ohgVertretung: svg(`
+    <rect class="t" x="8" y="8" width="108" height="114" rx="10"/><rect class="a" x="124" y="8" width="108" height="114" rx="10"/>
+    <text class="k b" x="62" y="28" text-anchor="middle">INNEN</text><text class="k" x="62" y="44" text-anchor="middle">Geschäftsführung</text>
+    <text class="k" x="62" y="72" text-anchor="middle">gewöhnlich: allein</text><text class="k" x="62" y="96" text-anchor="middle">außergewöhnlich:</text><text class="k" x="62" y="110" text-anchor="middle">alle zustimmen</text>
+    <text class="k b" x="178" y="28" text-anchor="middle">AUSSEN</text><text class="k" x="178" y="44" text-anchor="middle">Vertretung</text>
+    <text class="k" x="178" y="72" text-anchor="middle">jeder darf allein</text><text class="k" x="178" y="86" text-anchor="middle">ALLES abschließen</text><text class="m" x="178" y="110" text-anchor="middle">Schutz Dritter</text>`),
+  ohgHaftung: svg(`
+    ${box(6, 48, 64, 30, 'Gläubiger', 'bad')}
+    ${arrow(72, 63, 120, 22)}${arrow(72, 63, 120, 63)}${arrow(72, 63, 120, 104)}
+    ${box(124, 8, 110, 28, 'OHG')}${box(124, 49, 110, 28, 'Gesellschafter A', 'a')}${box(124, 90, 110, 28, 'Gesellschafter B', 'a')}
+    <text class="m" x="38" y="100" text-anchor="middle">freie Wahl,</text><text class="m" x="38" y="112" text-anchor="middle">voller Betrag</text>`),
 };
 
 export const RUECKBLICK = {
+  'BGP – Betriebswirtschaftliche Geschäftsprozesse': [
+    {
+      titel: 'OHG gründen: ab wann gibt es sie?',
+      bild: BILD.ohgStart,
+      kurz: 'Zwei oder mehr Leute gründen zusammen eine OHG. Wann ist sie „da“?',
+      wichtig: ['Mindestens 2 Gesellschafter, Vertrag formfrei (Grundstück: Notar)', 'Innen ab Gesellschaftsvertrag', 'Außen ab 1. Geschäft oder HR-Eintrag, was früher kommt'],
+      merksatz: 'Der HR-Eintrag bestätigt nur, er erschafft die OHG nicht.',
+      frage: 'Vertrag 20.3., erstes Geschäft 23.3., Eintrag 3.4. Ab wann außen?',
+      antwort: 'Ab 23.3., mit Aufnahme der Geschäfte.',
+      kapitel: 'OHG: Gründung, Geschäftsführung, Vertretung',
+    },
+    {
+      titel: 'Geschäftsführung und Vertretung',
+      bild: BILD.ohgVertretung,
+      kurz: 'Was darf ein Gesellschafter allein, und was gilt gegenüber Fremden?',
+      wichtig: ['Gewöhnliche Geschäfte: jeder allein', 'Außergewöhnliche (z. B. 150.000-€-Darlehen): alle müssen zustimmen', 'Nach außen gilt der Vertrag trotzdem, interne Grenzen zählen dort nicht'],
+      merksatz: 'Innen fragen, außen gilt’s trotzdem.',
+      frage: 'Müller nimmt allein 150.000 € Kredit auf. Ist der Vertrag gültig?',
+      antwort: 'Ja, aber sie hätte fragen müssen und ist den anderen schadenersatzpflichtig.',
+      kapitel: 'OHG: Gründung, Geschäftsführung, Vertretung',
+    },
+    {
+      titel: 'Haftung und Gewinnverteilung',
+      bild: BILD.ohgHaftung,
+      kurz: 'Wer zahlt die Schulden, und wie wird der Gewinn aufgeteilt?',
+      wichtig: ['Haftung: unbeschränkt, unmittelbar, gesamtschuldnerisch', 'Gewinn: vereinbarte Anteile, sonst Beitragswerte, sonst nach Köpfen', 'Die alte 4-%-Regel gilt nicht mehr'],
+      merksatz: 'Einer für alle: der Gläubiger kann sich jeden aussuchen.',
+      frage: 'Nora: „Ich hafte nur mit meiner Einlage.“ Stimmt das?',
+      antwort: 'Nein, in der OHG haftet sie mit allem, auch privat.',
+      kapitel: 'OHG: Haftung und Gewinnverteilung',
+    },
+  ],
   'KGP – Kaufmännische Geschäftsprozesse': [
     {
       titel: 'Gewinn und Eigenkapital ermitteln',

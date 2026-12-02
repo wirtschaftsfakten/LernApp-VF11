@@ -4,6 +4,7 @@ import * as S from './store.js';
 import { generate, keywords, keySentences, TYPE_LABEL } from './gen.js';
 import { extractFile, ACCEPT } from './extract.js';
 import { addGenerated, loadBeispiel, migrate, loadPakete } from './setup.js';
+import { RUECKBLICK } from './rueckblick.js';
 import { startSession, MODES, modeAvailable, topicsOf } from './learn.js';
 import { putFile } from './files.js';
 import { openOriginal, hasOriginal } from './viewer.js';
@@ -292,10 +293,25 @@ function viewSubject(id) {
   // Alle Unterlagen des Fachs direkt zum Lesen, egal an welchem Test sie hängen
   const docs = tests.flatMap((t) => S.docsOf(t.id).map((d) => ({ t, d })));
   const unterlagen = docs.length ? card('Unterlagen', `<div class="list">${docs.map(({ t, d }) => `<a class="list-row" href="#/lesen/${t.id}/${d.id}">${d.done ? I.check : I.learn}<span class="lr-txt"><b>${h(d.name)}</b><small>${h(d.summary?.[0] || t.title)}</small></span>${I.right}</a>`).join('')}</div>`, { action: `<span class="muted">${docs.filter((x) => x.d.done).length} von ${docs.length} gelernt</span>` }) : '';
+  const rb = RUECKBLICK[s.name] || [];
+  const rueckblick = rb.length ? card('Zuletzt im Unterricht', `<div class="rb-grid">${rb.map((x, i) => {
+    const hit = docs.find(({ d }) => d.name === x.kapitel);
+    return `<article class="rb-card">
+      <span class="rb-num">${['Vorvorletzte Stunde', 'Vorletzte Stunde', 'Letzte Stunde'].slice(-rb.length)[i]}</span>
+      ${x.bild}
+      <h3>${h(x.titel)}</h3>
+      <p class="rb-kurz">${h(x.kurz)}</p>
+      <ul class="rb-wichtig">${x.wichtig.map((w) => `<li>${h(w)}</li>`).join('')}</ul>
+      <p class="rb-merk"><b>Merksatz:</b> ${h(x.merksatz)}</p>
+      <details class="rb-frage"><summary>Typische Testfrage: ${h(x.frage)}</summary><p>${h(x.antwort)}</p></details>
+      ${hit ? `<a class="link-btn" href="#/lesen/${hit.t.id}/${hit.d.id}">Mehr lesen ${I.right}</a>` : ''}
+    </article>`;
+  }).join('')}</div>`, { action: '<span class="muted">aus den Teams-Unterlagen</span>' }) : '';
   render(`
     <nav class="crumbs"><a href="#/faecher">Fächer</a>${I.right}<span>${h(longName(s.name))}</span></nav>
     ${pageHead(`<span class="title-with-ico">${subjIcon(s, 'lg')}${h(longName(s.name))}</span>`, `${plural(tests.length, 'Test', 'Tests')} · ${all.pct} % sicher gelernt`,
       `<button class="btn" data-act="edit-subject" data-id="${id}">${I.edit}<span>Bearbeiten</span></button><button class="btn primary" data-act="new-test" data-id="${id}">${I.plus}<span>Neuer Test</span></button>`)}
+    ${rueckblick}
     ${unterlagen}
     ${tests.length ? `<div class="test-grid">${tests.map((t) => {
       const st = stats(S.cardsOf(t.id)); const res = S.resultsOf(t.id).at(-1);

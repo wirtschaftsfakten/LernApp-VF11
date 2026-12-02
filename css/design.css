@@ -832,3 +832,30 @@ img.viewer-page { aspect-ratio: auto 595 / 842; }
 .mode-btn:hover { background: var(--soft); color: var(--ink); }
 .mobile-bar .mode-btn { width: 36px; height: 36px; border-radius: 12px; }
 .mobile-right { display: flex; gap: 8px; align-items: center; }
+
+/* ---------- Zuletzt im Unterricht ---------- */
+.rb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 0 20px 20px; }
+.rb-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--card); }
+.rb-card:last-child { border-color: var(--line-accent); background: var(--tint); }
+.rb-num { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--accent-text); }
+.rb-card h3 { margin: 4px 0 0; font-size: 17px; line-height: 1.3; }
+.rb-kurz { margin: 0; color: var(--ink-2); }
+.rb-wichtig { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.rb-merk { margin: 4px 0 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--warn-soft); color: var(--ink); }
+.rb-frage summary { cursor: pointer; font-weight: 600; }
+.rb-frage p { margin: 6px 0 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--ok-soft); }
+.rb-svg { width: 100%; height: auto; max-height: 150px; }
+.rb-svg text { font: 600 10px var(--font); fill: var(--ink); }
+.rb-svg .big { font-size: 20px; }
+.rb-svg .b { font-weight: 800; font-size: 11px; }
+.rb-svg .m { fill: var(--muted); font-weight: 500; }
+.rb-svg .t { fill: var(--soft); stroke: var(--border); }
+.rb-svg .a { fill: var(--tint); stroke: var(--accent); stroke-width: 1.5; }
+.rb-svg .ok { fill: var(--ok-soft); stroke: var(--ok); }
+.rb-svg .bad { fill: var(--bad-soft); stroke: var(--bad); }
+.rb-svg .s { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.rb-svg .sf { fill: var(--ink-2); }
+.rb-svg .thick { stroke-width: 4; stroke-linecap: round; }
+.rb-svg .dash { stroke-dasharray: 3 3; stroke-width: 1; }
+.rb-svg .bad-s { stroke: var(--bad); stroke-width: 1.5; fill: none; }
+.rb-svg .bad-t { fill: var(--bad); }

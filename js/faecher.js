@@ -2,10 +2,13 @@
 // summary = "Das Wichtigste" oben im Lesen-Modus, text = daraus entstehen die Karten.
 // Wo die Lösung nicht vom Lehrer stammt, steht "(selbst gelöst, im Unterricht abgleichen)".
 
+// Sammelplatz je Fach für alles, was im Unterricht schon dran war (technisch ein Test ohne Datum)
+export const UNTERLAGEN_TITEL = 'Unterlagen Schuljahr 2026/27';
+
 // KGP: Buchführung in der Versicherungsagentur Krause (Teams-Dateien, Buch Band 1)
 export const KGP_BUCHFUEHRUNG = {
   subject: 'KGP – Kaufmännische Geschäftsprozesse',
-  testTitle: 'KGP-Test',
+  testTitle: UNTERLAGEN_TITEL,
   docs: [
     {
       name: 'Buchführung: Pflicht, Grundsätze, Aufgaben',
@@ -465,7 +468,7 @@ Sozialer Aufwand: Konto für den Arbeitgeberanteil zur Sozialversicherung`,
 // SVV: Kfz-Versicherung LF 6, Teams-Dateien 01–07a (ergänzt die Kfz-Karten in unterricht.js)
 export const SVV_KFZ_TEAMS = {
   subject: 'SVV – Sozialversicherungslehre',
-  testTitle: 'SVV-Test',
+  testTitle: UNTERLAGEN_TITEL,
   docs: [
     {
       name: 'Annahmefiktion und Fälle zum PflVG',
@@ -716,7 +719,7 @@ Rabatt-Tausch: Übertragung des Schadenverlaufs auf ein weiteres eigenes Fahrzeu
 // PFV-Ordner = PVF in der App: private Unfallversicherung (Proximus 5, AUB 2022)
 export const PVF_UNFALL = {
   subject: 'PVF – Private Versicherungsfälle',
-  testTitle: 'PVF-Test',
+  testTitle: UNTERLAGEN_TITEL,
   docs: [
     {
       name: 'Unfallbegriff (AUB 2022)',

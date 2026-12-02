@@ -3,7 +3,7 @@ import * as S from './store.js';
 import { generate } from './gen.js';
 import { BEISPIEL, ENGLISCH_READING, FAECHER, KURZARBEIT } from './beispiel.js';
 import { ENGLISCH_UNTERRICHT, SVV_KFZ } from './unterricht.js';
-import { KGP_BUCHFUEHRUNG, SVV_KFZ_TEAMS, PVF_UNFALL } from './faecher.js';
+import { KGP_BUCHFUEHRUNG, SVV_KFZ_TEAMS, PVF_UNFALL, UNTERLAGEN_TITEL } from './faecher.js';
 
 export function addGenerated(testId, doc) {
   const gen = generate(doc.text, { highlights: doc.highlights || [] });
@@ -100,6 +100,11 @@ export function migrate() {
     if (st.setup[flag]) continue;
     attachToSubjectTest(m.subject, m.testTitle, m.docs);
     st.setup[flag] = true;
+  }
+  // Automatisch angelegte Sammel-"Tests" sind Unterrichtsunterlagen, keine Tests
+  if (!st.setup.unterlagenNameV1) {
+    for (const t of st.tests) if (!t.date && ['Englisch-Test', 'SVV-Test', 'KGP-Test', 'PVF-Test'].includes(t.title)) t.title = UNTERLAGEN_TITEL;
+    st.setup.unterlagenNameV1 = true;
   }
   S.save();
 }

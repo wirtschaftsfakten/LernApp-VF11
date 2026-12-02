@@ -25,7 +25,7 @@ export function addBeispielDoc(testId, bd) {
 // Legt den Deutsch-Test an; gibt null zurück, wenn er schon existiert
 export function loadBeispiel() {
   const st = S.get();
-  if (st.tests.some((t) => t.title === BEISPIEL.test.title)) return null;
+  if (st.tests.some((t) => t.title === BEISPIEL.test.title) || st.docs.some((d) => d.name === BEISPIEL.docs[0].name)) return null;
   const s = st.subjects.find((x) => x.name === BEISPIEL.subject.name) || S.addSubject(BEISPIEL.subject.name, BEISPIEL.subject.color);
   const t = S.addTest(s.id, BEISPIEL.test.title, '', BEISPIEL.test.notes);
   for (const bd of BEISPIEL.docs) addBeispielDoc(t.id, bd);
@@ -105,6 +105,12 @@ export function migrate() {
   if (!st.setup.unterlagenNameV1) {
     for (const t of st.tests) if (!t.date && ['Englisch-Test', 'SVV-Test', 'KGP-Test', 'PVF-Test'].includes(t.title)) t.title = UNTERLAGEN_TITEL;
     st.setup.unterlagenNameV1 = true;
+  }
+  // Auch der alte Deutsch-Test ist Unterrichtsmaterial
+  if (!st.setup.unterlagenNameV2) {
+    const t = st.tests.find((x) => x.title === BEISPIEL.test.title && !x.date);
+    if (t) t.title = UNTERLAGEN_TITEL;
+    st.setup.unterlagenNameV2 = true;
   }
   S.save();
 }

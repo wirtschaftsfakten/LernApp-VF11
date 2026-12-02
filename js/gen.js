@@ -130,6 +130,7 @@ export function generate(rawText, { highlights = [] } = {}) {
   const sents = sentences(text);
   const answerLines = new Set();
   const isTask = (s) => /\?\s*$/.test(s) || TASK.test(s);
+  const questionLines = lines.filter((l) => l.length > 25 && isTask(l));
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i].replace(/^(\d+|[a-z])[.)]\s*/, '');
     if (!isTask(l) || l.length < 8) continue;
@@ -212,6 +213,8 @@ export function generate(rawText, { highlights = [] } = {}) {
     const wc = s.split(' ').length;
     if (wc < 6 || wc > 45 || isTask(s)) continue;
     if ([...answerLines].some((a) => a.includes(s) || s.includes(a))) continue; // Antworten sind schon Frage-Karten
+    // Fragezeilen auch nicht: sonst entstehen Lücken wie "Fred _____ kauft …" aus der Aufgabenstellung
+    if (questionLines.some((q) => q.includes(s) || q.includes(s.slice(0, 25)) || s.includes(q.slice(-25)))) continue;
     const lower = s.toLowerCase();
     let pick = null;
     for (let k = 0; k < kws.length; k++) {

@@ -1002,8 +1002,8 @@ Aktivkonto: Anfangsbestand und Mehrung im Soll, Minderung im Haben.
 Passivkonto: Anfangsbestand und Mehrung im Haben, Minderung im Soll.
 
 Übung Doppelte Buchführung (TEUR): Wie sieht die Schlussbilanz nach den 7 Geschäftsfällen aus?
-Aktiva: Kfz 115, BGA 100, Forderungen Direktion 45, Kasse 8, Bank 24 = 292
-Passiva: EK 25, Darlehen 174, Verbindlichkeiten Untervertreter 78, Sonstige Verbindlichkeiten 15 = 292
+Aktivseite Kfz 115, BGA 100, Forderungen Direktion 45, Kasse 8, Bank 24 = 292
+Passivseite EK 25, Darlehen 174, Verbindlichkeiten Untervertreter 78, Sonstige Verbindlichkeiten 15 = 292
 
 Wertveränderungen in der Bilanz: Wie hoch ist die Bilanzsumme nach den Fällen A bis D (vorher 600 TEUR)?
 625 TEUR. Grundstücke 250, Kfz 150, BGA 80, Forderungen Direktion 60, Kasse 5, Bank 80.
@@ -1022,65 +1022,65 @@ Barzahlung von Provisionen an den Untervertreter 5 TEUR. Welche Bilanzänderung?
 Aktiv-Passiv-Minderung (Kasse –5, Verbindlichkeiten UV –5)
 
 Erfolgskonten-Beispiel: Provisionsertrag 2.000 auf die Bank, Miete 1.500 abgebucht. Was steht im GuV-Konto?
-Soll: Mietaufwand 1.500 und Gewinn 500. Haben: Provisionsertrag 2.000.
+Im Soll stehen Mietaufwand 1.500 und Gewinn 500, im Haben Provisionsertrag 2.000.
 Der Gewinn 500 geht ins Haben des Eigenkapitals.
 
-Buch S. 377 Nr. 1a: Barkauf von Büromaterial 130 €. Ändert sich das Eigenkapital?
+S. 377/1a – Ändert der Barkauf von Büromaterial für 130 € das Eigenkapital?
 Ja, Minderung (Aufwand).
 
-Buch S. 377 Nr. 1b: Direktion überweist Abschlussprovision 750 €. Ändert sich das Eigenkapital?
+S. 377/1b – Ändert eine überwiesene Abschlussprovision von 750 € das Eigenkapital?
 Ja, Mehrung (Ertrag).
 
-Buch S. 377 Nr. 1c: Untervertreter bekommt seine Provision 380 € bar. Ändert sich das Eigenkapital?
+S. 377/1c – Ändert die Barzahlung von 380 € Provision an den Untervertreter das Eigenkapital?
 Ja, Minderung (Provisionsaufwand).
 
-Buch S. 377 Nr. 1d: Bank bucht Energiepauschale 460 € ab. Ändert sich das Eigenkapital?
+S. 377/1d – Ändert die abgebuchte Energiepauschale von 460 € das Eigenkapital?
 Ja, Minderung (Aufwand).
 
-Buch S. 377 Nr. 1e: Barverkauf eines Schreibtisches zum Buchwert 100 €. Ändert sich das Eigenkapital?
+S. 377/1e – Ändert der Barverkauf eines Schreibtisches zum Buchwert von 100 € das Eigenkapital?
 Nein, keine Änderung. Kasse rauf, BGA runter (Aktivtausch).
 
-Buch S. 377 Nr. 1f: Kfz-Steuer 240 € wird vom Bankkonto eingezogen. Ändert sich das Eigenkapital?
+S. 377/1f – Ändert die eingezogene Kfz-Steuer von 240 € das Eigenkapital?
 Ja, Minderung (Steueraufwand).
 
-Buch S. 377 Nr. 2a: Bonifikation der Direktion 1.500 €. Buchungssatz?
+S. 377/2a – Wie bucht man eine Bonifikation der Direktion von 1.500 €?
 Bank an Provisionsertrag 1.500
 
-Buch S. 377 Nr. 2b: Bank schreibt Zinsen 340 € gut. Buchungssatz?
+S. 377/2b – Wie bucht man eine Zinsgutschrift der Bank von 340 €?
 Bank an Zinsertrag 340
 
-Buch S. 377 Nr. 2c: Überweisung der Büromiete 670 €. Buchungssatz?
+S. 377/2c – Wie bucht man die Überweisung der Büromiete von 670 €?
 Mietaufwand an Bank 670
 
-Buch S. 377 Nr. 2d: Direktion überweist 930 € Abschlussprovision. Buchungssatz?
+S. 377/2d – Wie bucht man 930 € Abschlussprovision von der Direktion?
 Bank an Provisionsertrag 930
 
-Buch S. 377 Nr. 2e: Untervertreter bekommt 420 € Provision bar. Buchungssatz?
+S. 377/2e – Wie bucht man 420 € Provision, die der Untervertreter bar bekommt?
 Provisionsaufwand an Kasse 420
 
-Buch S. 377 Nr. 2f: Telefonkosten 180 € werden abgebucht. Buchungssatz?
+S. 377/2f – Wie bucht man abgebuchte Telefonkosten von 180 €?
 Verwaltungsaufwand an Bank 180
 
-Buch S. 377 Nr. 2g: 120 € Abschlussprovision gehen an die Direktion zurück, weil der Kunde widerrufen hat. Buchungssatz?
+S. 377/2g – Wie bucht man 120 € Abschlussprovision, die an die Direktion zurückgehen, weil der Kunde widerrufen hat?
 Provisionsertrag an Bank 120
-Achtung Stornobuchung: die ursprüngliche Buchung (Bank an Provisionsertrag) umdrehen.
+Das ist eine Stornobuchung, also die ursprüngliche Buchung (Bank an Provisionsertrag) umdrehen.
 
 Was ist eine Stornobuchung?
 Eine falsche oder rückgängig gemachte Buchung wird umgedreht: die Konten tauschen Soll und Haben.
 
-Eine Rechnung wird per Bank bezahlt, ein Teil ist geschäftlich, ein Teil privat. Wie sieht der Buchungssatz aus? (Silas Lösung Buch S. 382)
+S. 382 – Wie bucht man eine Rechnung per Bank, die teils geschäftlich und teils privat ist?
 Aufwandskonto (geschäftlicher Teil) und Privat (privater Teil) an Bank (Gesamtbetrag). Beispiel: Kfz-Aufwand 300, Privat 280 an Bank 580.
 
-Ein Gegenstand der Geschäftsausstattung wird privat entnommen. Buchungssatz? (Buch S. 385)
+S. 385 – Wie bucht man, wenn ein Gegenstand der Geschäftsausstattung privat entnommen wird?
 Privat an BGA
 
-Das Finanzamt erstattet Steuern aufs Bankkonto. Buchungssatz? (Buch S. 385)
+S. 385 – Wie bucht man eine Steuererstattung des Finanzamts aufs Bankkonto?
 Bank an Steueraufwand (Rückbuchung auf der Gegenseite)
 
-In der Kasse fehlt Geld. Buchungssatz? (Buch S. 385)
+S. 385 – Wie bucht man, wenn in der Kasse Geld fehlt?
 Kassendifferenzaufwand an Kasse
 
-Die Agentur bekommt einen einmaligen, ungewöhnlichen Ertrag aufs Konto. Buchungssatz? (Buch S. 385)
+S. 385 – Wie bucht man einen einmaligen, ungewöhnlichen Ertrag aufs Bankkonto?
 Bank an außerordentlichen Ertrag`,
     },
   ],
@@ -1139,7 +1139,7 @@ Braucht der Gesellschaftsvertrag eine bestimmte Form?
 Nein, er ist formfrei, meist schriftlich. Bringt jemand ein Grundstück ein, muss ein Notar beurkunden.
 
 Tim Bauer und Fred Hiller gründen eine OHG. Welche Firmennamen sind möglich?
-Bauer & Hiller OHG, Bauer OHG, Bauer & Co. OHG, Hiba OHG, Versicherungsagentur Bauer & Hiller OHG. Wichtig ist der Zusatz OHG (§ 19 HGB).
+Bauer & Hiller OHG, Bauer OHG, Bauer & Co. OHG, Hiba OHG, Versicherungsagentur Bauer & Hiller OHG. Der Zusatz OHG muss rein (§ 19 HGB).
 
 Ab wann gibt es die OHG im Innenverhältnis?
 Ab Abschluss des Gesellschaftsvertrags.
@@ -1148,7 +1148,7 @@ Ab wann gibt es die OHG im Außenverhältnis?
 Mit dem ersten Geschäft oder dem Eintrag ins Handelsregister, je nachdem, was früher kommt (§ 123 HGB alt). Spätestens mit dem HR-Eintrag.
 
 Fred Hiller kauft vor dem HR-Eintrag einen BMW für die OHG. Geht das?
-Ja. Mit dem ersten Geschäft existiert die OHG nach außen schon. Der Eintrag ist nur deklaratorisch.
+Ja. Mit dem ersten Geschäft existiert die OHG nach außen schon. Der Eintrag bestätigt das nur.
 
 Was heißt deklaratorisch?
 Der Eintrag bestätigt nur, was rechtlich schon gilt. Gegenüber Dritten wirkt er aber erst ab Eintragung bzw. Bekanntmachung (§ 15 HGB).
@@ -1188,12 +1188,12 @@ Müller schließt allein ein Darlehen über 150.000 € zu 16 % ab. Hätte sie f
 Ja. Das ist ein außergewöhnliches Geschäft (§ 116 Abs. 2 HGB alt), alle müssen zustimmen.
 
 Ist der Darlehensvertrag trotzdem zustande gekommen?
-Ja. Die Vertretungsmacht reicht weiter als die Geschäftsführung, Vertragspartner ist die OHG. Müller ist aber den anderen gegenüber schadenersatzpflichtig.
+Ja. Die Vertretungsmacht reicht weiter als die Geschäftsführung, Vertragspartner ist die OHG. Müller muss den anderen aber Schadenersatz leisten.
 
 Darf Mert in einer Bürobedarfs-OHG allein übliche Handelsware bestellen?
 Ja. Gewöhnliches Geschäft, der Vertrag regelt nichts anderes und niemand widerspricht. (selbst gelöst, im Unterricht abgleichen)
 
-Achtung Paragraphen: Welche Nummern gelten?
+Welche Paragraphen-Nummern gelten bei der OHG?
 Das Arbeitsblatt nutzt das alte HGB (§§ 114, 116, 125, 126, 128). Die Übung „Rechtsstand 2026“ nutzt die neuen Nummern seit 2024, z. B. § 126 HGB für die Haftung. Im Unterricht klären, welche im Test verlangt werden.`,
     },
     {
@@ -1220,11 +1220,11 @@ Ja. Als OHG-Gesellschafterin haftet sie persönlich und unbeschränkt, auch priv
 Wie wird der Gewinn einer OHG heute verteilt, wenn nichts geregelt ist?
 1. Vereinbarte Beteiligungsverhältnisse
 2. Sonst Verhältnis der vereinbarten Beitragswerte
-3. Fehlt auch das: zu gleichen Teilen (nach Köpfen)
+3. Wenn auch das fehlt, zu gleichen Teilen (nach Köpfen)
 Die frühere 4-%-Regel gilt nicht mehr.
 
 Gewinn 167.000 €, Kapital Bremer 300.000, Müller 350.000, Flieder 450.000. Wie viel bekommt jeder?
-Verteilung im Verhältnis der Kapitalanteile (3/11, 7/22, 9/22):
+Verteilung im Verhältnis der Kapitalanteile (3/11, 7/22, 9/22)
 Bremer 45.545,45 €, Müller 53.136,36 €, Flieder 68.318,18 €
 
 Privatentnahmen 23.000 (Bremer), 41.000 (Müller), 11.000 (Flieder). Endkapital?

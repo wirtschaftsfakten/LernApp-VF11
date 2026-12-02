@@ -101,6 +101,14 @@ export function migrate() {
     attachToSubjectTest(m.subject, m.testTitle, m.docs);
     st.setup[flag] = true;
   }
+  // Silas Kapitel umformuliert: Karten einmal neu erzeugen
+  if (!st.setup.silaTextV4) {
+    for (const m of [KGP_SILA, BGP_RECHTSFORMEN]) {
+      for (const bd of m.docs) st.docs.filter((d) => d.name === bd.name).forEach((d) => S.deleteDoc(d.id, true));
+      attachToSubjectTest(m.subject, m.testTitle, m.docs);
+    }
+    st.setup.silaTextV4 = true;
+  }
   // Automatisch angelegte Sammel-"Tests" sind Unterrichtsunterlagen, keine Tests
   if (!st.setup.unterlagenNameV1) {
     for (const t of st.tests) if (!t.date && ['Englisch-Test', 'SVV-Test', 'KGP-Test', 'PVF-Test'].includes(t.title)) t.title = UNTERLAGEN_TITEL;

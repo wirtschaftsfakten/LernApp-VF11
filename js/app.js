@@ -287,10 +287,14 @@ function viewSubject(id) {
   const s = S.subject(id);
   const tests = S.testsOf(id).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
   const all = stats(subjCards(id));
+  // Alle Unterlagen des Fachs direkt zum Lesen, egal an welchem Test sie hängen
+  const docs = tests.flatMap((t) => S.docsOf(t.id).map((d) => ({ t, d })));
+  const unterlagen = docs.length ? card('Unterlagen', `<div class="list">${docs.map(({ t, d }) => `<a class="list-row" href="#/lesen/${t.id}/${d.id}">${d.done ? I.check : I.learn}<span class="lr-txt"><b>${h(d.name)}</b><small>${h(d.summary?.[0] || t.title)}</small></span>${I.right}</a>`).join('')}</div>`, { action: `<span class="muted">${docs.filter((x) => x.d.done).length} von ${docs.length} gelernt</span>` }) : '';
   render(`
     <nav class="crumbs"><a href="#/faecher">Fächer</a>${I.right}<span>${h(longName(s.name))}</span></nav>
     ${pageHead(`<span class="title-with-ico">${subjIcon(s, 'lg')}${h(longName(s.name))}</span>`, `${plural(tests.length, 'Test', 'Tests')} · ${all.pct} % sicher gelernt`,
       `<button class="btn" data-act="edit-subject" data-id="${id}">${I.edit}<span>Bearbeiten</span></button><button class="btn primary" data-act="new-test" data-id="${id}">${I.plus}<span>Neuer Test</span></button>`)}
+    ${unterlagen}
     ${tests.length ? `<div class="test-grid">${tests.map((t) => {
       const st = stats(S.cardsOf(t.id)); const res = S.resultsOf(t.id).at(-1);
       return `<a class="test-card" href="#/test/${t.id}">

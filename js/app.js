@@ -514,7 +514,7 @@ function viewRead(testId, docId) {
     }
     body = body.split(/\n\s*\n/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
   }
-  const summary = d ? keySentences(d.text, d.highlights || [], 5) : [];
+  const summary = d ? (d.summary || keySentences(d.text, d.highlights || [], 5)) : [];
   render(`
     ${pageHead('Lernen', `${h(longName(s?.name || ''))} · ${h(t.title)}`, testPicker(t, 'lesen'))}
     <div class="learn-layout">

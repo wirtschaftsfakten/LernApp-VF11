@@ -3,6 +3,7 @@ import * as S from './store.js';
 import { generate } from './gen.js';
 import { BEISPIEL, ENGLISCH_READING, FAECHER, KURZARBEIT } from './beispiel.js';
 import { ENGLISCH_UNTERRICHT, SVV_KFZ } from './unterricht.js';
+import { KGP_BUCHFUEHRUNG, SVV_KFZ_TEAMS, PVF_UNFALL } from './faecher.js';
 
 export function addGenerated(testId, doc) {
   const gen = generate(doc.text, { highlights: doc.highlights || [] });
@@ -13,6 +14,7 @@ export function addBeispielDoc(testId, bd) {
   const d = S.addDoc(testId, bd.name, bd.kind, bd.text);
   d.highlights = bd.highlights;
   if (bd.urls) d.urls = bd.urls;
+  if (bd.summary) d.summary = bd.summary;
   const n = addGenerated(testId, d);
   // Fragen der Kurzarbeit als wichtig markieren
   if (bd === KURZARBEIT) S.get().cards.filter((c) => c.docId === d.id && c.type === 'frage').forEach((c) => { c.star = true; });
@@ -92,6 +94,12 @@ export function migrate() {
   if (!st.setup.svvKfzV1) {
     attachToSubjectTest(SVV_KFZ.subject, SVV_KFZ.testTitle, SVV_KFZ.docs);
     st.setup.svvKfzV1 = true;
+  }
+  // Unterlagen aus dem Ordner "Fächer" (KGP, SVV, PFV)
+  for (const [flag, m] of [['kgpBuchfuehrungV1', KGP_BUCHFUEHRUNG], ['svvKfzTeamsV1', SVV_KFZ_TEAMS], ['pvfUnfallV1', PVF_UNFALL]]) {
+    if (st.setup[flag]) continue;
+    attachToSubjectTest(m.subject, m.testTitle, m.docs);
+    st.setup[flag] = true;
   }
   S.save();
 }

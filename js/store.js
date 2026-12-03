@@ -53,6 +53,21 @@ export function deleteSubject(id) {
 }
 export const subject = (id) => state.subjects.find((s) => s.id === id);
 
+// Noten pro Fach: subject.grades = [{id, value, kind, weight, date, note}]
+export const gradesOf = (sid) => [...(subject(sid)?.grades || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+export function addGrade(sid, g) {
+  const s = subject(sid); s.grades ||= [];
+  const x = { id: uid(), ...g }; s.grades.push(x); save(); return x;
+}
+export function updateGrade(sid, gid, patch) { Object.assign(subject(sid).grades.find((g) => g.id === gid), patch); save(); }
+export function deleteGrade(sid, gid) { const s = subject(sid); s.grades = (s.grades || []).filter((g) => g.id !== gid); save(); }
+// Gewichteter Schnitt, null wenn keine Noten
+export function gradeAvg(sid) {
+  const gs = subject(sid)?.grades || [];
+  const w = gs.reduce((n, g) => n + (Number(g.weight) || 1), 0);
+  return w ? gs.reduce((n, g) => n + Number(g.value) * (Number(g.weight) || 1), 0) / w : null;
+}
+
 // Tests / Lernsets
 export function addTest(subjectId, title, date, notes = '') {
   const t = { id: uid(), subjectId, title: title.trim(), date: date || '', notes, createdAt: Date.now() };
@@ -173,6 +188,9 @@ export function importJSON(text, mode = 'replace') {
     for (const s of data.subjects) {
       const same = state.subjects.find((x) => x.name === s.name && x.id !== s.id);
       if (!same) continue;
+      const have = new Set((same.grades || []).map((g) => g.id));
+      const extra = (s.grades || []).filter((g) => !have.has(g.id));
+      if (extra.length) same.grades = [...(same.grades || []), ...extra];
       (data.tests || []).forEach((t) => { if (t.subjectId === s.id) t.subjectId = same.id; });
       s.id = same.id;
     }

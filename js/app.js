@@ -36,6 +36,9 @@ const subjCards = (sid) => { const ids = new Set(S.testsOf(sid).map((t) => t.id)
 const bar = (pct, cls = '') => `<div class="meter ${cls}" role="img" aria-label="${pct} Prozent"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
 const empty = (title, text, action = '') => `<div class="empty-state">${I.sparkle}<p class="empty-title">${title}</p><p>${text}</p>${action}</div>`;
 const card = (title, body, { action = '', cls = '', sub = '' } = {}) => `<section class="card ${cls}">${title ? `<header class="card-head"><div><h2>${title}</h2>${sub ? `<p class="card-sub">${sub}</p>` : ''}</div>${action}</header>` : ''}${body}</section>`;
+const GRADE_KINDS = [['Schulaufgabe', 2], ['Kurzarbeit', 1], ['Stegreifaufgabe', 1], ['Mündlich', 1], ['Referat', 1], ['Sonstiges', 1]];
+const fmtGrade = (v) => (v === null || v === undefined ? '–' : (Math.round(v * 100) / 100).toString().replace('.', ','));
+const gradeChip = (v) => `<span class="grade-chip" data-g="${Math.min(6, Math.max(1, Math.round(v)))}">${fmtGrade(v)}</span>`;
 const fmtMin = (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? `${m % 60} min` : ''}`.trim() : `${m} min`);
 
 // Fortschrittsring (eine Größe, ein Wert)
@@ -273,15 +276,17 @@ function subjectTile(s) {
     <span class="subject-top">${subjIcon(s)}<span class="badge" data-s="${status[0]}">${status[1]}</span></span>
     <b class="subject-name">${h(longName(s.name))}</b>
     <span class="subject-progress">${bar(pct)}<small>${pct}%</small></span>
-    <span class="subject-meta"><span><small>Nächster Test</small>${next ? h(countdownText(next.date)) : '–'}</span><span><small>Zuletzt</small>${T.relTime(act?.last)}</span></span>
+    <span class="subject-meta"><span><small>Ø Note</small>${fmtGrade(S.gradeAvg(s.id))}</span><span><small>Nächster Test</small>${next ? h(countdownText(next.date)) : '–'}</span><span><small>Zuletzt</small>${T.relTime(act?.last)}</span></span>
   </a>`;
 }
 
 // ---------- Fächer ----------
 function viewSubjects() {
   const st = S.get();
+  const avgs = st.subjects.map((s) => S.gradeAvg(s.id)).filter((v) => v !== null);
+  const total = avgs.length ? avgs.reduce((a, b) => a + b, 0) / avgs.length : null;
   render(`
-    ${pageHead('Fächer', `${plural(st.subjects.length, 'Fach', 'Fächer')} · ${plural(st.tests.length, 'Test', 'Tests')} · ${plural(st.cards.length, 'Karte', 'Karten')}`, `<button class="btn primary" data-act="new-subject">${I.plus}<span>Neues Fach</span></button>`)}
+    ${pageHead('Fächer', `${plural(st.subjects.length, 'Fach', 'Fächer')} · ${plural(st.tests.length, 'Test', 'Tests')} · ${plural(st.cards.length, 'Karte', 'Karten')}${total !== null ? ` · Gesamtschnitt ${fmtGrade(total)}` : ''}`, `<button class="btn primary" data-act="new-subject">${I.plus}<span>Neues Fach</span></button>`)}
     ${st.subjects.length ? `<div class="subject-grid wide">${st.subjects.map(subjectTile).join('')}<button class="subject add" data-act="new-subject"><span class="add-ico">${I.plus}</span><b>Fach anlegen</b><small>z. B. BWL, Englisch, Mathe</small></button></div>`
       : card('', empty('Noch keine Fächer', 'Lege dein erstes Fach an. Danach legst du darin Tests an und lädst deine Unterlagen hoch.', `<button class="btn primary" data-act="new-subject">${I.plus}<span>Fach anlegen</span></button>`))}`);
 }
@@ -307,10 +312,15 @@ function viewSubject(id) {
       ${hit ? `<a class="link-btn" href="#/lesen/${hit.t.id}/${hit.d.id}">Mehr lesen ${I.right}</a>` : ''}
     </article>`;
   }).join('')}</div>`, { action: '<span class="muted">aus den Teams-Unterlagen</span>' }) : '';
+  const grades = S.gradesOf(id); const avg = S.gradeAvg(id);
+  const noten = card('Noten', grades.length ? `<div class="list">${grades.map((g) => `<button class="list-row" data-act="edit-grade" data-id="${id}:${g.id}">${gradeChip(Number(g.value))}<span class="lr-txt"><b>${h(g.kind || 'Note')}${g.note ? ` · ${h(g.note)}` : ''}</b><small>${g.date ? fmtDate(new Date(g.date + 'T00:00')) : 'ohne Datum'}${Number(g.weight) > 1 ? ` · zählt ${g.weight}-fach` : ''}</small></span>${I.edit}</button>`).join('')}</div>`
+    : `<p class="muted pad-x">Noch keine Note eingetragen.</p>`,
+    { sub: avg !== null ? `Durchschnitt ${fmtGrade(avg)} · ${plural(grades.length, 'Note', 'Noten')}` : '', action: `<button class="btn primary" data-act="new-grade" data-id="${id}">${I.plus}<span>Note eintragen</span></button>` });
   render(`
     <nav class="crumbs"><a href="#/faecher">Fächer</a>${I.right}<span>${h(longName(s.name))}</span></nav>
     ${pageHead(`<span class="title-with-ico">${subjIcon(s, 'lg')}${h(longName(s.name))}</span>`, `${plural(tests.length, 'Test', 'Tests')} · ${all.pct} % sicher gelernt`,
       `<button class="btn" data-act="edit-subject" data-id="${id}">${I.edit}<span>Bearbeiten</span></button><button class="btn primary" data-act="new-test" data-id="${id}">${I.plus}<span>Neuer Test</span></button>`)}
+    ${noten}
     ${rueckblick}
     ${unterlagen}
     ${tests.length ? `<div class="test-grid">${tests.map((t) => {
@@ -781,6 +791,8 @@ const ACTIONS = {
       S.updateSubject(id, { name: fd.get('name').trim(), color: fd.get('color') }); route();
     });
   },
+  'new-grade'(sid) { gradeDialog(sid); },
+  'edit-grade'(ref) { const [sid, gid] = ref.split(':'); gradeDialog(sid, (S.subject(sid).grades || []).find((g) => g.id === gid)); },
   'new-test'(subjectId) {
     openDialog(`<h2>Neuer Test</h2>
       <label class="field">Thema<input type="text" name="title" required placeholder="z. B. Kaufvertrag, Unit 3"></label>
@@ -876,6 +888,29 @@ const ACTIONS = {
   reset() { confirmDialog('Wirklich alles löschen?', 'Alles löschen', () => { S.resetAll(); toast('Alles gelöscht'); go('#/'); }); },
   demo() { const t = loadBeispiel(); if (!t) toast('Beispiel ist schon geladen'); else { toast(`Beispiel geladen: ${S.cardsOf(t.id).length} Karten`); go(`#/test/${t.id}`); } },
 };
+
+function gradeDialog(sid, g) {
+  const s = S.subject(sid);
+  const kind = g?.kind || 'Schulaufgabe';
+  openDialog(`<h2>${g ? 'Note bearbeiten' : 'Note eintragen'}</h2><p class="muted">${h(longName(s.name))}</p>
+    <label class="field">Note<input type="number" name="value" required min="1" max="6" step="0.01" inputmode="decimal" placeholder="z. B. 2 oder 2,5" value="${g ? h(String(g.value)) : ''}"></label>
+    <label class="field">Art<select name="kind">${GRADE_KINDS.map(([k, w]) => `<option value="${k}" data-w="${w}" ${k === kind ? 'selected' : ''}>${k}</option>`).join('')}</select></label>
+    <label class="field">Gewichtung<select name="weight">${[1, 2, 3].map((w) => `<option value="${w}" ${w === Number(g?.weight || (GRADE_KINDS.find(([k]) => k === kind) || [0, 1])[1]) ? 'selected' : ''}>${w}-fach</option>`).join('')}</select></label>
+    <label class="field">Datum <span class="opt">optional</span><input type="date" name="date" value="${h(g?.date || isoDate())}"></label>
+    <label class="field">Thema <span class="opt">optional</span><input type="text" name="note" placeholder="z. B. Kaufvertrag" value="${h(g?.note || '')}"></label>
+    ${dlgButtons('Speichern', g ? '<button class="btn danger-text" value="delete" formnovalidate>Löschen</button>' : '')}`,
+  (fd, btn) => {
+    if (btn === 'delete') { S.deleteGrade(sid, g.id); toast('Note gelöscht'); route(); return; }
+    const value = Number(String(fd.get('value')).replace(',', '.'));
+    if (!(value >= 1 && value <= 6)) { toast('Note zwischen 1 und 6 eingeben'); return false; }
+    const x = { value, kind: fd.get('kind'), weight: Number(fd.get('weight')) || 1, date: fd.get('date') || '', note: String(fd.get('note') || '').trim() };
+    if (g) S.updateGrade(sid, g.id, x); else S.addGrade(sid, x);
+    toast('Note gespeichert'); route();
+  });
+  // Art wechseln setzt passende Gewichtung (Schulaufgabe zählt doppelt)
+  const f = $('form', dlg);
+  f.kind.onchange = () => { f.weight.value = f.kind.selectedOptions[0].dataset.w; };
+}
 
 function regenerateDoc(d, keepExisting = false) {
   const fresh = generate(d.text, { highlights: d.highlights || [] });
